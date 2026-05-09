@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Tirada</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #2b2b2b;
+            color: #ffffff;
+            font-family: 'Georgia', serif;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .tirada-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .carta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        img {
+            max-width: 28vw;
+            max-height: 65vh;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease;
+        }
+        img:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        @media (max-width: 768px) {
+            .tirada-container {
+                flex-direction: column;
+            }
+            img {
+                max-width: 80vw;
+                max-height: none;
+            }
+        }
+        .descripcion {
+            margin-top: 15px;
+            font-size: 1rem;
+            max-width: 250px;
+            text-align: center;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tu Tirada</h1>
+    <div class="tirada-container" id="tirada"></div>
+
+    <script>
+        const imagenes = ["carta_001.jpg", "carta_002.jpg", "carta_003.jpg", "carta_004.jpg", "carta_005.jpg", "carta_006.jpg", "carta_007.jpg", "carta_008.jpg", "carta_009.jpg", "carta_010.jpg", "carta_011.jpg", "carta_012.jpg", "carta_013.jpg", "carta_014.jpg", "carta_015.jpg", "carta_016.jpg", "carta_017.jpg", "carta_018.jpg", "carta_019.jpg", "carta_020.jpg", "carta_021.jpg", "carta_022.jpg", "carta_023.jpg", "carta_024.jpg", "carta_025.jpg", "carta_026.jpg", "carta_027.jpg", "carta_028.jpg", "carta_029.jpg", "carta_030.jpg", "carta_031.jpg", "carta_032.jpg", "carta_033.jpg", "carta_034.jpg", "carta_035.jpg", "carta_036.jpg", "carta_037.jpg"];
+        const descripciones = {"carta_001.jpg": "El Jinete: Noticias y movimiento. Llegada de algo nuevo.", "carta_002.jpg": "El Tr\u00e9bol: Suerte inesperada. Oportunidad y fortuna.", "carta_003.jpg": "El Barco: Viajes y cambios. Exploraci\u00f3n de lo desconocido.", "carta_004.jpg": "La Casa: Hogar y familia. Estabilidad y ra\u00edces.", "carta_005.jpg": "El \u00c1rbol: Salud y crecimiento. Conexi\u00f3n ancestral.", "carta_006.jpg": "Las Nubes: Confusi\u00f3n y dudas. Problemas temporales.", "carta_007.jpg": "La Serpiente: Enga\u00f1o y tentaci\u00f3n. Sabidur\u00eda oculta.", "carta_008.jpg": "El Ata\u00fad: Finales y p\u00e9rdidas. Transformaci\u00f3n profunda.", "carta_009.jpg": "El Ramo: Regalo y alegr\u00eda. Reconciliaci\u00f3n y gratitud.", "carta_010.jpg": "La Guada\u00f1a: Ruptura y corte. Decisiones dr\u00e1sticas.", "carta_011.jpg": "El L\u00e1tigo: Conflictos y discusiones. Energ\u00eda intensa.", "carta_012.jpg": "Los P\u00e1jaros: Comunicaci\u00f3n y nerviosismo. Pareja o charla.", "carta_013.jpg": "El Ni\u00f1o: Nuevos comienzos. Inocencia y frescura.", "carta_014.jpg": "La Zorra: Astucia y trabajo. Precauci\u00f3n ante enga\u00f1os.", "carta_015.jpg": "El Oso: Fuerza y poder. Protecci\u00f3n dominante.", "carta_016.jpg": "Las Estrellas: Esperanza y gu\u00eda. Inspiraci\u00f3n y claridad.", "carta_017.jpg": "La Cig\u00fce\u00f1a: Cambios y mudanzas. Evoluci\u00f3n positiva.", "carta_018.jpg": "El Perro: Amistad y lealtad. Apoyo confiable.", "carta_019.jpg": "La Torre: Autoridad y soledad. Estructuras firmes.", "carta_020.jpg": "El Jard\u00edn: Sociedad y encuentros. Vida p\u00fablica.", "carta_021.jpg": "La Monta\u00f1a: Obst\u00e1culos y retos. Resistencia necesaria.", "carta_022.jpg": "Los Caminos: Decisiones y opciones. Encrucijada vital.", "carta_023.jpg": "Los Ratones: P\u00e9rdidas y desgaste. Preocupaciones menores.", "carta_024.jpg": "El Coraz\u00f3n: Amor y emociones. Relaciones afectivas.", "carta_025.jpg": "El Anillo: Compromiso y uni\u00f3n. Ciclos que se repiten.", "carta_026.jpg": "El Libro: Secretos y conocimiento. Estudios ocultos.", "carta_027.jpg": "La Carta: Mensaje y noticias. Comunicaci\u00f3n escrita.", "carta_028.jpg": "El Caballero: Consultante masculino. Acci\u00f3n e iniciativa.", "carta_029.jpg": "La Dama: Consultante femenina. Receptividad e intuici\u00f3n.", "carta_030.jpg": "El Lirio: Paz y armon\u00eda. Madurez y serenidad.", "carta_031.jpg": "El Sol: \u00c9xito y vitalidad. Alegr\u00eda y claridad.", "carta_032.jpg": "La Luna: Reconocimiento y emociones. Intuici\u00f3n profunda.", "carta_033.jpg": "La Llave: Soluci\u00f3n y apertura. Descubrimiento importante.", "carta_034.jpg": "Los Peces: Dinero y abundancia. Negocios y fluidez.", "carta_035.jpg": "La Ancla: Estabilidad y perseverancia. Seguridad laboral.", "carta_036.jpg": "La Cruz: Pruebas y destino. Aprendizaje espiritual."};
+
+        function obtenerTresDistintas(arr) {
+            const shuffled = [...arr].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, 3);
+        }
+
+        const seleccionadas = obtenerTresDistintas(imagenes);
+        const contenedor = document.getElementById('tirada');
+
+        seleccionadas.forEach(imgName => {
+            const desc = descripciones[imgName] || "";
+            const cartaDiv = document.createElement('div');
+            cartaDiv.className = 'carta';
+            cartaDiv.innerHTML = `
+                <div style="display: flex; flex-direction: column; align-items: center; width: 28vw; min-width: 250px;">
+                <img src="output/${imgName}" alt="Carta">
+                <p class="descripcion">${desc}</p>
+            `;
+            contenedor.appendChild(cartaDiv);
+        });
+    </script>
+</body>
+</html>
