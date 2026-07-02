@@ -73,3 +73,4 @@ Notas de Configuración Avanzada
 Ajuste de Recorte: Si los bordes de las cartas no son exactos, modifica los valores de MARGIN_PERCENT en src/procesador.py.
 
 Formato del CSV: Asegúrate de que el CSV no tenga encabezados complicados; el script saltará la primera fila y empezará a leer las descripciones desde la segunda columna de la segunda fila.
+Peque�o cambio de prueba desde feature/edit-readme.
